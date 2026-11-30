@@ -1,6 +1,6 @@
 FROM python:3.14-alpine AS build-image
 
-RUN apk add postgresql-dev build-base git python3-dev jpeg-dev zlib-dev openldap-dev
+RUN apk add postgresql-dev build-base git python3-dev jpeg-dev zlib-dev openldap-dev libxslt-dev libxml2-dev
 RUN python -m venv /opt/venv
 
 WORKDIR /opt/
@@ -27,7 +27,6 @@ COPY --from=build-image /opt/venv /opt/venv
 
 # Install Deps (translations and SSR)
 RUN apk add --no-cache bash nodejs yarn gettext libpq-dev libldap
-
 
 # Entrypoint
 COPY ./docker/entrypoint.sh /entrypoint.sh
